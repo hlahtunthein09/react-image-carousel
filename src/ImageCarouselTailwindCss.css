@@ -1,0 +1,341 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@theme{
+    --font-poppins: "Poppins", ui-sans-serif, system-ui;
+}
+
+@layer base{
+
+    body{
+        @apply font-poppins
+            bg-black text-white
+            m-0 text-[12px];
+    }
+    
+}
+
+@layer components{
+    a{
+        @apply no-underline
+                text-white;
+    }
+
+    header{
+        @apply w-[1140px] max-w-[80%]
+                m-auto
+                h-[50px]
+                flex items-center
+                relative
+                z-[100];
+    }
+
+    header a{
+        @apply mr-[40px] text-shadow-lg font-bold;
+    }
+
+    /* carousel */
+    .carousel{
+        @apply w-[100vw] h-[100vh]
+                overflow-hidden
+                mt-[-50px]
+                relative;
+    }
+
+    .carousel .list .item{
+        @apply absolute
+                inset-0;
+    }
+
+    .carousel .list .item img{
+        @apply w-full h-full
+                object-cover;
+    }
+
+    .carousel .list .item .content{
+        @apply absolute
+                top-[20%] left-[50%]
+                w-[1140px] max-w-[80%]
+                translate-x-[-50%] pr-[30%]
+                box-border
+                text-white text-shadow-lg
+                
+    }
+
+    .carousel .list .item .content .author{
+        @apply font-bold;
+
+        letter-spacing: 10px !important;
+    }
+
+    .carousel .list .item .content .title,
+    .carousel .list .item .content .topic{
+        @apply font-bold text-[5em];
+
+        line-height: 1.3em !important;
+    }
+
+    .carousel .list .item .content .topic{
+        @apply text-orange-400;
+    }
+
+    .carousel .list .item .content .buttons{
+        @apply grid
+                grid-cols-[repeat(2,130px)]
+                grid-rows-[40px]
+                gap-[5px]
+                mt-[20px]
+    }
+
+    .carousel .list .item .content button{
+        @apply border-0 bg-white
+                font-poppins font-semibold
+                rounded-[5px]
+                text-red-400
+                cursor-pointer;
+        letter-spacing: 3px !important;
+    }
+
+    .carousel .list .item .content button:nth-child(1)
+    {
+        @apply hover:bg-slate-300;
+    }
+
+
+    .carousel .list .item .content button:nth-child(2)
+    {
+        @apply bg-transparent
+                text-white
+                border border-white
+                hover:bg-stone-400;
+    }
+
+    /* thumbnails */
+    .thumbnail{
+        @apply absolute
+                bottom-[50px] left-[50%] 
+                w-[max-content]
+                z-[100]
+                flex gap-[20px];
+    }
+
+    .thumbnail .item{
+        @apply w-[150px] h-[220px]
+                shrink-0 relative;
+    }
+
+    .thumbnail .item img{
+        @apply w-full h-full
+                object-cover
+                rounded-[10px];
+    }
+
+    .thumbnail .item .content{
+        @apply absolute
+                bottom-[10px] left-[10px] right-[10px];
+    }
+
+    .thumbnail .item .content .title{
+        @apply font-bold;
+    }
+
+    /* arrows */
+    .arrows{
+        @apply absolute
+                top-[80%] right-[52%]
+                w-[300px] max-w-[30%]
+                flex gap-[10px] items-center;
+    }
+
+    .arrows button{
+        @apply w-[40px] h-[40px]
+                rounded-[50%]
+                bg-stone-500
+                border-0 
+                font-mono text-white
+                font-bold text-lg
+                cursor-pointer
+                z-[100]
+                hover:bg-white
+                hover:text-stone-500;
+        transition: 0.5s;
+
+    }
+
+    /* calculations */
+    .carousel .list .item:nth-child(1)
+    {
+        @apply z-[1];
+    }
+
+    .carousel .list .item:nth-child(1) .author,
+    .carousel .list .item:nth-child(1) .title,
+    .carousel .list .item:nth-child(1) .topic,
+    .carousel .list .item:nth-child(1) .description,
+    .carousel .list .item:nth-child(1) .buttons
+    {   
+        @apply opacity-0 blur-[20px];
+
+        animation: showContent 0.5s 1s linear 1 forwards;
+    }
+
+    @keyframes showContent {
+        from{
+            opacity: 0;
+            filter: blur(20px);
+            transform: translateY(50px);
+        }
+        to{
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+    }
+
+    .carousel .list .item:nth-child(1) .title{
+        animation-delay: 1.2s;
+    }
+
+    .carousel .list .item:nth-child(1) .topic{
+        animation-delay: 1.4s;
+    }
+
+    .carousel .list .item:nth-child(1) .description{
+        animation-delay: 1.6s;
+    }
+
+    .carousel .list .item:nth-child(1) .buttons{
+        animation-delay: 1.8s;
+    }
+
+    /* effect on next click */
+    .carousel.next .list .item:nth-child(1) img{
+        @apply w-[150px] h-[220px]
+                absolute
+                left-[50%] bottom-[50px]
+                rounded-[20px];
+        animation: showImage 0.5s linear 1 forwards;
+    }
+
+    @keyframes showImage {
+        to{
+            width: 100%;
+            height: 100%;
+            left: 0;
+            bottom: 0;
+            border-radius: 0;
+        }
+    }
+
+    /* taking the last position */
+    .carousel.next .thumbnail .item:nth-last-child(1)
+    {
+        @apply w-0 overflow-hidden;
+
+        animation: showThumbnail 0.5s linear 1 forwards;
+    }
+
+    @keyframes showThumbnail {
+        to{
+            width: 150px;
+        }
+    }
+
+    /* remember with tailwind, to perform animation on transform values, add from state */
+    .carousel.next .thumbnail{
+        animation: transformThumbnail 0.5s linear 1 forwards;
+    }
+
+    @keyframes transformThumbnail{
+        from{
+            transform: translateX(150px);
+        }
+        to{
+            transform: translateX(0);
+        }
+    }
+
+    /* effect prev click */
+    .carousel.prev .list .item:nth-child(2)
+    {
+        @apply z-[2];
+    }
+
+    .carousel.prev .list .item:nth-child(2) img{
+        @apply absolute
+                bottom-0 left-0;
+        animation: outImage 0.5s linear 1 forwards;
+    }
+
+    @keyframes outImage {
+        to{
+            width: 150px;
+            height: 220px;
+            border-radius: 10px;
+            left:50%;
+            bottom: 50px;
+        }
+    }
+
+    /* thumbnails shifting right on prev click */
+    .carousel.prev .thumbnail .item:nth-child(1)
+    {
+        @apply w-0 opacity-0 overflow-hidden;
+        
+        animation: showThumbnail 0.5s linear 1 forwards;
+    }
+
+    .carousel.prev .list .item:nth-child(2) .author,
+    .carousel.prev .list .item:nth-child(2) .title,
+    .carousel.prev .list .item:nth-child(2) .topic,
+    .carousel.prev .list .item:nth-child(2) .description,
+    .carousel.prev .list .item:nth-child(2) .buttons{
+        animation: contentOut 1.5s linear 1 forwards;
+    }
+
+    @keyframes contentOut {
+        to{
+            transform: translateY(-150px);
+            filter: blur(20px);
+            opacity: 0;
+        }
+    }
+
+    /* buttons disabling while next and prev active */
+    .carousel.next .arrows button,
+    .carousel.prev .arrows button{
+        pointer-events: none;
+    }
+
+    /* time */
+    .time{
+        @apply w-0 h-[5px]
+                bg-orange-400
+                absolute
+                z-[100]
+                top-0 left-0
+    }
+
+    .carousel.next .time,
+    .carousel.prev .time{
+        @apply w-full;
+
+        animation: timeRunning 2s linear 1 forwards;
+    }
+
+    @keyframes timeRunning{
+        to{
+            width: 0;
+        }
+    }
+
+    @media screen and (max-width: 678px) {
+        .carousel .list .item .content{
+            padding-right: 0;
+        }
+
+        .carousel .list .item .content .title{
+            font-size: 30px;
+        }
+    }
+}
